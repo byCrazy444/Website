@@ -1,0 +1,543 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Roman frontend portfolio: projects, services, tech stack, resume, testimonials and contact form.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Roman | Portfolio">
+    <meta property="og:description" content="Frontend portfolio with real projects, resume and contact form.">
+    <meta property="og:image" content="assets/og-image.jpg">
+    <meta property="og:url" content="https://example.com/roman-portfolio">
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:title" content="Roman | Portfolio">
+    <meta property="twitter:description" content="Frontend portfolio with projects, resume and contact form.">
+    <meta property="twitter:image" content="assets/og-image.jpg">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <title>Roman | Портфолио</title>
+</head>
+<body>
+    <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar" aria-expanded="true">
+        <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <aside class="sidebar" id="sidebar" aria-label="Sidebar navigation">
+        <div class="sidebar-top">
+            <a href="#home" class="logo">
+                <span class="logo-full">Roman</span>
+                <span class="logo-mini">R</span>
+            </a>
+            <button class="sidebar-close" id="sidebar-close" aria-label="Close sidebar">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <nav id="site-nav">
+            <a href="#home" class="active"><i class="fa-solid fa-house"></i><span class="nav-link-label" data-i18n="nav_home">Главная</span></a>
+            <a href="#services"><i class="fa-solid fa-briefcase"></i><span class="nav-link-label" data-i18n="nav_services">Услуги</span></a>
+            <a href="#projects"><i class="fa-solid fa-diagram-project"></i><span class="nav-link-label" data-i18n="nav_projects">Проекты</span></a>
+            <a href="#auth" data-open-auth-modal="true"><i class="fa-solid fa-user-lock"></i><span class="nav-link-label" data-i18n="nav_auth">Вход</span></a>
+            <a href="#builder"><i class="fa-solid fa-folder-plus"></i><span class="nav-link-label" data-i18n="nav_builder">Мои проекты</span></a>
+            <a href="#skills"><i class="fa-solid fa-code"></i><span class="nav-link-label" data-i18n="nav_skills">Навыки</span></a>
+            <a href="#resume"><i class="fa-solid fa-file-lines"></i><span class="nav-link-label" data-i18n="nav_resume">Резюме</span></a>
+            <a href="#contact"><i class="fa-solid fa-envelope"></i><span class="nav-link-label" data-i18n="nav_contact">Контакты</span></a>
+        </nav>
+
+        <div class="sidebar-controls">
+            <button class="toggle-btn" id="lang-toggle" aria-label="Switch language">EN</button>
+            <button class="toggle-btn" id="theme-toggle" aria-label="Switch theme">
+                <i class="fa-regular fa-sun"></i>
+            </button>
+        </div>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebar-overlay" aria-hidden="true"></div>
+
+    <main class="page-content">
+
+    <section class="home" id="home">
+        <div class="home-img reveal-on-scroll">
+            <img src="main.jpg" alt="Roman profile photo">
+        </div>
+        <div class="home-content reveal-on-scroll">
+            <h1 data-i18n-html="hero_title">Привет, я <span>Roman</span></h1>
+            <h3 class="typing-text">
+                <span data-i18n="typing_prefix">Я</span>
+                <span
+                    class="typed-role"
+                    id="typed-role"
+                    data-roles-ru="Frontend-разработчик|UI-дизайнер|Фрилансер|Web Developer"
+                    data-roles-en="Frontend Developer|UI Designer|Freelancer|Web Developer"
+                ></span>
+            </h3>
+            <p data-i18n="hero_description">
+                Frontend-разработчик, который делает чистый UI, хорошую доступность и высокую скорость сайта.
+                Я создаю адаптивные интерфейсы для лендингов, дашбордов и портфолио-сайтов.
+            </p>
+            <div class="social-icons">
+                <a href="https://github.com/byCrazy444" aria-label="GitHub" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i></a>
+                <a href="https://www.instagram.com/roma_09.10/" aria-label="Instagram" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+            <div class="hero-buttons">
+                <a href="#contact" class="btn" data-i18n="btn_hire">Нанять меня</a>
+                <a href="assets/cv/Roman_CV.txt" class="btn btn-ghost" download data-i18n="btn_cv">Download CV</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats" id="stats">
+        <div class="stats-grid">
+            <article class="stat-item reveal-on-scroll">
+                <h3>20+</h3>
+                <p data-i18n="stat_projects">Проектов</p>
+            </article>
+            <article class="stat-item reveal-on-scroll">
+                <h3>2+</h3>
+                <p data-i18n="stat_years">Года опыта</p>
+            </article>
+            <article class="stat-item reveal-on-scroll">
+                <h3>100%</h3>
+                <p data-i18n="stat_responsive">Responsive layout</p>
+            </article>
+            <article class="stat-item reveal-on-scroll">
+                <h3>24/7</h3>
+                <p data-i18n="stat_support">Поддержка и связь</p>
+            </article>
+        </div>
+    </section>
+
+    <section id="services">
+        <h2 class="section-title" data-i18n="services_title">Услуги</h2>
+        <p class="section-subtitle" data-i18n="services_subtitle">Полный цикл веб-интерфейсов: от идеи до готового релиза.</p>
+        <div class="grid-cards">
+            <article class="card reveal-on-scroll">
+                <h3 data-i18n="services_1_title">Лендинги</h3>
+                <p data-i18n="services_1_desc">Современные одностраничные сайты с сильной визуальной иерархией и фокусом на конверсию.</p>
+            </article>
+            <article class="card reveal-on-scroll">
+                <h3 data-i18n="services_2_title">Портфолио-сайты</h3>
+                <p data-i18n="services_2_desc">Персональные сайты, которые показывают ваши проекты, навыки и контакты.</p>
+            </article>
+            <article class="card reveal-on-scroll">
+                <h3 data-i18n="services_3_title">Редизайн UI</h3>
+                <p data-i18n="services_3_desc">Обновление устаревших интерфейсов: отступы, типографика и мобильная адаптация.</p>
+            </article>
+            <article class="card reveal-on-scroll">
+                <h3 data-i18n="services_4_title">Dashboard UI</h3>
+                <p data-i18n="services_4_desc">Чистые админ-панели с карточками, таблицами и адаптивной структурой.</p>
+            </article>
+            <article class="card reveal-on-scroll">
+                <h3 data-i18n="services_5_title">E-commerce Frontend</h3>
+                <p data-i18n="services_5_desc">Каталоги, промо-блоки и понятный пользовательский путь для интернет-магазинов.</p>
+            </article>
+            <article class="card reveal-on-scroll">
+                <h3 data-i18n="services_6_title">Поддержка сайта</h3>
+                <p data-i18n="services_6_desc">Исправление багов, обновление блоков, ускорение загрузки и постоянные улучшения.</p>
+            </article>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2 class="section-title" data-i18n="projects_title">Проекты</h2>
+        <p class="section-subtitle" data-i18n="projects_subtitle">Подборка работ с разной структурой интерфейсов и задач.</p>
+        <div class="projects-grid">
+            <article class="project-card reveal-on-scroll">
+                <div class="project-body">
+                    <div class="project-meta">
+                        <span class="project-tag" data-i18n="project_1_tag">Dashboard</span>
+                        <span class="project-year">2026</span>
+                    </div>
+                    <h3 data-i18n="project_1_title">Admin Dashboard</h3>
+                    <p data-i18n="project_1_desc">Адаптивная админ-панель с карточками метрик и таблицами заказов.</p>
+                    <ul class="project-points">
+                        <li data-i18n="project_1_point_1">Таблица заказов с фильтрацией</li>
+                        <li data-i18n="project_1_point_2">Тёмная/светлая тема</li>
+                    </ul>
+                    <div class="project-stack">HTML • CSS • JS</div>
+                    <div class="project-links">
+                        <a href="https://github.com/byCrazy444" target="_blank" rel="noopener" data-i18n="project_code">GitHub</a>
+                        <a href="#" data-i18n="project_live">Live</a>
+                        <a href="#" data-i18n="project_case">Case Study</a>
+                    </div>
+                </div>
+            </article>
+            <article class="project-card reveal-on-scroll">
+                <div class="project-body">
+                    <div class="project-meta">
+                        <span class="project-tag" data-i18n="project_2_tag">Landing</span>
+                        <span class="project-year">2026</span>
+                    </div>
+                    <h3 data-i18n="project_2_title">Product Landing</h3>
+                    <p data-i18n="project_2_desc">Коммерческий лендинг с hero-блоком, преимуществами и CTA-секциями.</p>
+                    <ul class="project-points">
+                        <li data-i18n="project_2_point_1">Фокус на конверсию</li>
+                        <li data-i18n="project_2_point_2">Адаптив 320px+</li>
+                    </ul>
+                    <div class="project-stack">HTML • CSS • JS</div>
+                    <div class="project-links">
+                        <a href="https://github.com/byCrazy444" target="_blank" rel="noopener" data-i18n="project_code">GitHub</a>
+                        <a href="#" data-i18n="project_live">Live</a>
+                        <a href="#" data-i18n="project_case">Case Study</a>
+                    </div>
+                </div>
+            </article>
+            <article class="project-card reveal-on-scroll">
+                <div class="project-body">
+                    <div class="project-meta">
+                        <span class="project-tag" data-i18n="project_3_tag">Portfolio</span>
+                        <span class="project-year">2026</span>
+                    </div>
+                    <h3 data-i18n="project_3_title">Personal Portfolio</h3>
+                    <p data-i18n="project_3_desc">Минималистичный персональный сайт с темами, переводом и формой связи.</p>
+                    <ul class="project-points">
+                        <li data-i18n="project_3_point_1">Переключение RU/EN</li>
+                        <li data-i18n="project_3_point_2">SEO и OG мета</li>
+                    </ul>
+                    <div class="project-stack">HTML • CSS • JS</div>
+                    <div class="project-links">
+                        <a href="https://github.com/byCrazy444" target="_blank" rel="noopener" data-i18n="project_code">GitHub</a>
+                        <a href="#" data-i18n="project_live">Live</a>
+                        <a href="#" data-i18n="project_case">Case Study</a>
+                    </div>
+                </div>
+            </article>
+            <article class="project-card reveal-on-scroll">
+                <div class="project-body">
+                    <div class="project-meta">
+                        <span class="project-tag" data-i18n="project_4_tag">Shop UI</span>
+                        <span class="project-year">2025</span>
+                    </div>
+                    <h3 data-i18n="project_4_title">Shop UI Concept</h3>
+                    <p data-i18n="project_4_desc">Каталог товаров с фильтрами, карточками и блоком рекомендованных.</p>
+                    <ul class="project-points">
+                        <li data-i18n="project_4_point_1">Карточки товаров</li>
+                        <li data-i18n="project_4_point_2">Фильтры и сортировка</li>
+                    </ul>
+                    <div class="project-stack">HTML • CSS • JS</div>
+                    <div class="project-links">
+                        <a href="https://github.com/byCrazy444" target="_blank" rel="noopener" data-i18n="project_code">GitHub</a>
+                        <a href="#" data-i18n="project_live">Live</a>
+                        <a href="#" data-i18n="project_case">Case Study</a>
+                    </div>
+                </div>
+            </article>
+            <article class="project-card reveal-on-scroll">
+                <div class="project-body">
+                    <div class="project-meta">
+                        <span class="project-tag" data-i18n="project_5_tag">Analytics</span>
+                        <span class="project-year">2025</span>
+                    </div>
+                    <h3 data-i18n="project_5_title">Analytics Page</h3>
+                    <p data-i18n="project_5_desc">Страница аналитики с графиками-заглушками и информативными виджетами.</p>
+                    <ul class="project-points">
+                        <li data-i18n="project_5_point_1">KPI карточки</li>
+                        <li data-i18n="project_5_point_2">Таблица последних событий</li>
+                    </ul>
+                    <div class="project-stack">HTML • CSS • JS</div>
+                    <div class="project-links">
+                        <a href="https://github.com/byCrazy444" target="_blank" rel="noopener" data-i18n="project_code">GitHub</a>
+                        <a href="#" data-i18n="project_live">Live</a>
+                        <a href="#" data-i18n="project_case">Case Study</a>
+                    </div>
+                </div>
+            </article>
+            <article class="project-card reveal-on-scroll">
+                <div class="project-body">
+                    <div class="project-meta">
+                        <span class="project-tag" data-i18n="project_6_tag">Contact</span>
+                        <span class="project-year">2025</span>
+                    </div>
+                    <h3 data-i18n="project_6_title">Contact Form UX</h3>
+                    <p data-i18n="project_6_desc">Удобная форма обратной связи с валидацией и понятными подсказками.</p>
+                    <ul class="project-points">
+                        <li data-i18n="project_6_point_1">Inline валидация</li>
+                        <li data-i18n="project_6_point_2">Чистый UX флоу</li>
+                    </ul>
+                    <div class="project-stack">HTML • CSS • JS</div>
+                    <div class="project-links">
+                        <a href="https://github.com/byCrazy444" target="_blank" rel="noopener" data-i18n="project_code">GitHub</a>
+                        <a href="#" data-i18n="project_live">Live</a>
+                        <a href="#" data-i18n="project_case">Case Study</a>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section id="builder">
+        <h2 class="section-title" data-i18n="builder_title">Мои проекты</h2>
+        <p class="section-subtitle" data-i18n="builder_subtitle">Добавляйте и редактируйте свои проекты после входа в аккаунт.</p>
+        <div class="builder-single">
+            <article class="my-projects-card reveal-on-scroll">
+                <h3 data-i18n="my_projects_title">Создать свой проект</h3>
+                <p class="builder-note" data-i18n="my_projects_note">После входа вы можете добавить собственный проект в личный список.</p>
+                <form id="user-project-form" novalidate>
+                    <label for="up-title" data-i18n="up_title_label">Название проекта</label>
+                    <input id="up-title" type="text" data-i18n-placeholder="up_title_ph" placeholder="Например: Crypto Dashboard">
+
+                    <label for="up-desc" data-i18n="up_desc_label">Описание</label>
+                    <textarea id="up-desc" rows="4" data-i18n-placeholder="up_desc_ph" placeholder="Коротко о задаче и результате"></textarea>
+
+                    <label for="up-stack" data-i18n="up_stack_label">Стек</label>
+                    <input id="up-stack" type="text" data-i18n-placeholder="up_stack_ph" placeholder="HTML • CSS • JS">
+
+                    <label for="up-live" data-i18n="up_live_label">Live URL</label>
+                    <input id="up-live" type="url" data-i18n-placeholder="up_live_ph" placeholder="https://...">
+
+                    <label for="up-code" data-i18n="up_code_label">GitHub URL</label>
+                    <input id="up-code" type="url" data-i18n-placeholder="up_code_ph" placeholder="https://github.com/...">
+
+                    <button id="add-project-btn" type="submit" class="btn" data-i18n="up_add_btn">Добавить проект</button>
+                </form>
+
+                <p id="project-message" class="auth-message" aria-live="polite"></p>
+                <p id="my-projects-empty" class="builder-note" data-i18n="my_projects_empty">Пока у вас нет проектов.</p>
+                <div id="my-projects-list" class="my-projects-list"></div>
+            </article>
+        </div>
+    </section>
+
+    <section id="skills">
+        <h2 class="section-title" data-i18n="skills_title">Навыки</h2>
+        <p class="section-subtitle" data-i18n="skills_subtitle">Технологии и инструменты, которые я использую в реальных проектах.</p>
+        <div class="skills-list">
+            <div class="skill-item reveal-on-scroll">
+                <div class="skill-row"><span>HTML</span><span>95%</span></div>
+                <div class="skill-bar"><span style="width: 95%"></span></div>
+            </div>
+            <div class="skill-item reveal-on-scroll">
+                <div class="skill-row"><span>CSS</span><span>90%</span></div>
+                <div class="skill-bar"><span style="width: 90%"></span></div>
+            </div>
+            <div class="skill-item reveal-on-scroll">
+                <div class="skill-row"><span>JavaScript</span><span>85%</span></div>
+                <div class="skill-bar"><span style="width: 85%"></span></div>
+            </div>
+            <div class="skill-item reveal-on-scroll">
+                <div class="skill-row"><span data-i18n="skill_responsive">Адаптивный дизайн</span><span>92%</span></div>
+                <div class="skill-bar"><span style="width: 92%"></span></div>
+            </div>
+            <div class="skill-item reveal-on-scroll">
+                <div class="skill-row"><span>Git &amp; GitHub</span><span>80%</span></div>
+                <div class="skill-bar"><span style="width: 80%"></span></div>
+            </div>
+            <div class="skill-item reveal-on-scroll">
+                <div class="skill-row"><span>Figma to Code</span><span>88%</span></div>
+                <div class="skill-bar"><span style="width: 88%"></span></div>
+            </div>
+        </div>
+
+        <div class="stack-block">
+            <h3 data-i18n="stack_title">Tech Stack</h3>
+            <div class="stack-grid">
+                <div class="stack-item reveal-on-scroll"><i class="fa-brands fa-html5"></i><span>HTML5</span></div>
+                <div class="stack-item reveal-on-scroll"><i class="fa-brands fa-css3-alt"></i><span>CSS3</span></div>
+                <div class="stack-item reveal-on-scroll"><i class="fa-brands fa-js"></i><span>JavaScript</span></div>
+                <div class="stack-item reveal-on-scroll"><i class="fa-brands fa-git-alt"></i><span>Git</span></div>
+                <div class="stack-item reveal-on-scroll"><i class="fa-brands fa-github"></i><span>GitHub</span></div>
+                <div class="stack-item reveal-on-scroll"><i class="fa-brands fa-figma"></i><span>Figma</span></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="education">
+        <h2 class="section-title" data-i18n="education_title">Образование</h2>
+        <div class="timeline">
+            <article class="timeline-item reveal-on-scroll">
+                <h3 data-i18n="education_1_title">Computer Science - BSc</h3>
+                <p data-i18n="education_1_desc">State University, 2018 - 2022</p>
+            </article>
+            <article class="timeline-item reveal-on-scroll">
+                <h3 data-i18n="education_2_title">Frontend Bootcamp</h3>
+                <p data-i18n="education_2_desc">Продвинутый HTML, CSS, JavaScript, UI-компоненты и реальные проекты.</p>
+            </article>
+            <article class="timeline-item reveal-on-scroll">
+                <h3 data-i18n="education_3_title">Continuous Learning</h3>
+                <p data-i18n="education_3_desc">Еженедельная практика: задачи, open-source примеры и мини-проекты.</p>
+            </article>
+        </div>
+    </section>
+
+    <section id="experience">
+        <h2 class="section-title" data-i18n="experience_title">Опыт</h2>
+        <div class="grid-cards">
+            <article class="card reveal-on-scroll">
+                <h3 data-i18n="experience_1_title">Frontend Developer</h3>
+                <p data-i18n="experience_1_desc">Создавал переиспользуемые UI-блоки и ускорял страницы маркетинга.</p>
+            </article>
+            <article class="card reveal-on-scroll">
+                <h3 data-i18n="experience_2_title">Freelance Web Designer</h3>
+                <p data-i18n="experience_2_desc">Делал сайты для личных брендов, малого бизнеса и онлайн-портфолио.</p>
+            </article>
+            <article class="card reveal-on-scroll">
+                <h3 data-i18n="experience_3_title">UI Support Engineer</h3>
+                <p data-i18n="experience_3_desc">Исправлял баги верстки, доступности и кроссбраузерные проблемы.</p>
+            </article>
+        </div>
+    </section>
+
+    <section id="resume">
+        <h2 class="section-title" data-i18n="resume_title">Resume</h2>
+        <p class="section-subtitle" data-i18n="resume_subtitle">Краткий профиль, навыки и достижения в одном месте.</p>
+        <div class="resume-grid">
+            <article class="resume-card reveal-on-scroll">
+                <h3 data-i18n="resume_summary_title">Профиль</h3>
+                <p data-i18n="resume_summary_text">Frontend developer с фокусом на понятные интерфейсы, скорость и адаптивность.</p>
+                <a href="assets/cv/Roman_CV.txt" class="btn" download data-i18n="resume_download">Download CV</a>
+            </article>
+            <article class="resume-card reveal-on-scroll">
+                <h3 data-i18n="resume_highlights_title">Ключевые достижения</h3>
+                <ul class="resume-list">
+                    <li data-i18n="resume_point_1">Оптимизация времени загрузки страниц до 40%.</li>
+                    <li data-i18n="resume_point_2">Разработка 20+ адаптивных страниц.</li>
+                    <li data-i18n="resume_point_3">Поддержка и улучшение UI в production-проектах.</li>
+                </ul>
+            </article>
+        </div>
+    </section>
+
+    <section id="testimonials">
+        <h2 class="section-title" data-i18n="testimonials_title">Отзывы</h2>
+        <div class="testimonials-grid">
+            <article class="testimonial-card reveal-on-scroll">
+                <p data-i18n="testimonials_1_text">"Roman быстро закрыл задачи по верстке и аккуратно настроил адаптив."</p>
+                <h4 data-i18n="testimonials_1_name">Анна, Project Manager</h4>
+            </article>
+            <article class="testimonial-card reveal-on-scroll">
+                <p data-i18n="testimonials_2_text">"Классная коммуникация и чистый код. Все блоки легко расширять."</p>
+                <h4 data-i18n="testimonials_2_name">Ilya, Product Designer</h4>
+            </article>
+            <article class="testimonial-card reveal-on-scroll">
+                <p data-i18n="testimonials_3_text">"Сайт стал быстрее и визуально сильнее после редизайна."</p>
+                <h4 data-i18n="testimonials_3_name">Marta, Small Business Owner</h4>
+            </article>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2 class="section-title" data-i18n="contact_title">Контакты</h2>
+        <p class="section-subtitle" data-i18n="contact_subtitle">Заполните форму, и я отвечу вам в ближайшее время.</p>
+        <div class="contact-grid">
+            <article class="contact-card reveal-on-scroll">
+                <h3 data-i18n="contact_info_title">Связь</h3>
+                <ul>
+                    <li data-i18n="contact_email">Email: roman@gmail.com</li>
+                    <li data-i18n="contact_phone">Phone: +373 79 244 020</li>
+                    <li data-i18n="contact_location">Location: Balti, Moldova</li>
+                </ul>
+            </article>
+
+            <form
+                id="contact-form"
+                class="contact-form reveal-on-scroll"
+                action="https://formsubmit.co/roman@example.com"
+                method="POST"
+                novalidate
+            >
+                <input type="hidden" name="_captcha" value="false">
+                <input type="hidden" name="_template" value="table">
+
+                <label for="name" data-i18n="form_name_label">Имя</label>
+                <input id="name" name="name" type="text" data-i18n-placeholder="form_name_ph" placeholder="Ваше имя">
+                <small class="error-text" data-error="name"></small>
+
+                <label for="email" data-i18n="form_email_label">Email</label>
+                <input id="email" name="email" type="email" data-i18n-placeholder="form_email_ph" placeholder="example@email.com">
+                <small class="error-text" data-error="email"></small>
+
+                <label for="message" data-i18n="form_message_label">Сообщение</label>
+                <textarea id="message" name="message" rows="5" data-i18n-placeholder="form_message_ph" placeholder="Расскажите о вашем проекте"></textarea>
+                <small class="error-text" data-error="message"></small>
+
+                <button type="submit" class="btn" data-i18n="form_submit">Отправить</button>
+                <p class="form-note" data-i18n="form_note">Форма отправляет сообщение на email через FormSubmit.</p>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p><span id="year"></span> <span data-i18n="footer_text">Roman. Все права защищены.</span></p>
+    </footer>
+    </main>
+
+    <div class="auth-modal" id="auth-modal" aria-hidden="true">
+        <div class="auth-modal-backdrop" id="auth-modal-backdrop"></div>
+        <div class="auth-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+            <button class="auth-modal-close" id="auth-modal-close" aria-label="Close auth modal">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <article class="auth-card auth-card-modal">
+                <h3 id="auth-modal-title" data-i18n="auth_title">Регистрация / вход</h3>
+                <form id="auth-form" novalidate>
+                    <label for="auth-name" data-i18n="auth_name_label">Имя</label>
+                    <input id="auth-name" type="text" data-i18n-placeholder="auth_name_ph" placeholder="Ваше имя (для регистрации)">
+
+                    <label for="auth-email" data-i18n="auth_email_label">Email</label>
+                    <input id="auth-email" type="email" data-i18n-placeholder="auth_email_ph" placeholder="you@email.com">
+
+                    <label for="auth-password" data-i18n="auth_password_label">Пароль</label>
+                    <input id="auth-password" type="password" data-i18n-placeholder="auth_password_ph" placeholder="Минимум 6 символов">
+
+                    <div class="auth-buttons">
+                        <button id="register-btn" type="button" class="btn" data-i18n="auth_register_btn">Зарегистрироваться</button>
+                        <button id="login-btn" type="button" class="btn btn-ghost" data-i18n="auth_login_btn">Войти</button>
+                    </div>
+                </form>
+
+                <div id="auth-session" class="auth-session" hidden>
+                    <p><span data-i18n="auth_logged_as">Вы вошли как:</span> <strong id="auth-user-name">-</strong></p>
+                    <button id="logout-btn" type="button" class="btn btn-ghost" data-i18n="auth_logout_btn">Выйти</button>
+                </div>
+
+                <p id="auth-message" class="auth-message" aria-live="polite"></p>
+            </article>
+        </div>
+    </div>
+
+    <div class="visually-hidden" aria-hidden="true">
+        <span data-i18n="msg_name_required">Введите имя.</span>
+        <span data-i18n="msg_email_required">Введите email.</span>
+        <span data-i18n="msg_email_invalid">Введите корректный email.</span>
+        <span data-i18n="msg_message_required">Введите сообщение.</span>
+        <span data-i18n="msg_auth_fill_fields">Заполните email и пароль.</span>
+        <span data-i18n="msg_auth_name_required">Введите имя для регистрации.</span>
+        <span data-i18n="msg_auth_email_invalid">Введите корректный email.</span>
+        <span data-i18n="msg_auth_password_short">Пароль должен быть минимум 6 символов.</span>
+        <span data-i18n="msg_auth_user_exists">Пользователь с таким email уже существует.</span>
+        <span data-i18n="msg_auth_register_success">Регистрация успешна. Вы вошли в аккаунт.</span>
+        <span data-i18n="msg_auth_login_success">Вход выполнен.</span>
+        <span data-i18n="msg_auth_wrong_credentials">Неверный email или пароль.</span>
+        <span data-i18n="msg_auth_logged_out">Вы вышли из аккаунта.</span>
+        <span data-i18n="msg_auth_request_error">Ошибка запроса авторизации. Попробуйте снова.</span>
+        <span data-i18n="msg_project_login_required">Сначала войдите в аккаунт.</span>
+        <span data-i18n="msg_project_title_required">Введите название проекта.</span>
+        <span data-i18n="msg_project_desc_required">Введите описание проекта.</span>
+        <span data-i18n="msg_project_added">Проект добавлен.</span>
+        <span data-i18n="msg_project_deleted">Проект удалён.</span>
+        <span data-i18n="msg_auth_check_email">Проверьте почту и подтвердите регистрацию, затем войдите.</span>
+        <span data-i18n="msg_supabase_missing">Заполните SUPABASE_URL и SUPABASE_ANON_KEY в файле supabase-config.js.</span>
+        <span data-i18n="msg_project_load_error">Не удалось загрузить проекты.</span>
+        <span data-i18n="msg_project_save_error">Не удалось сохранить проект.</span>
+        <span data-i18n="msg_project_delete_error">Не удалось удалить проект.</span>
+        <span data-i18n="my_project_code">Code</span>
+        <span data-i18n="my_project_live">Live</span>
+        <span data-i18n="my_project_remove">Удалить</span>
+    </div>
+
+    <button id="back-to-top" aria-label="Back to top">
+        <i class="fa-solid fa-chevron-up"></i>
+    </button>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
+
+
+
+
+
+
